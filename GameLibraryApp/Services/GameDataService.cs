@@ -11,22 +11,77 @@ namespace GameLibraryApp.Services
                 new GameItem
                 {
                     Id = 1,
-                    Title = "",
-                    Genre = "",
-                    Platform = "",
-                    ReleaseYear = 0,
-                    Rating = 0,
-                    Description = "",
+                    Title = "Slay The Spire 2",
+                    Genre = "Strategy",
+                    Platform = "PC",
+                    ReleaseYear = 2026,
+                    Rating = 3,
+                    Description = "The iconic roguelike deckbuilder returns. " +
+                    "Craft a unique deck, encounter bizarre creatures, " +
+                    "and discover relics of immense power in Slay the Spire 2!",
+                    ImageName = "sts2.png",
+                    IsInWishlist = true
+                },
+                new GameItem
+                {
+                    Id = 2,
+                    Title = "R.E.P.O",
+                    Genre = "Action",
+                    Platform = "PC",
+                    ReleaseYear = 2025,
+                    Rating = 5,
+                    Description = "An online co-op horror game with up to 6 players. Locate valuable," +
+                    " fully physics-based objects and handle them with care as you retrieve" +
+                    " and extract to satisfy your creator's desires.",
                     ImageName = "",
                     IsInWishlist = false
                 },
                 new GameItem
                 {
-                    
+                    Id = 3,
+                    Title = "DELTARUNE",
+                    Genre = "RPG",
+                    Platform = "PC & Console",
+                    ReleaseYear = 2025,
+                    Rating = 5,
+                    Description = "Dive into the parallel story to UNDERTALE! " +
+                    "Fight or spare your way through action-packed battles as you" +
+                    " explore a mysterious world alongside an endearing cast of new" +
+                    " and familiar characters. Chapters 1-5 are available now," +
+                    " with more planned as free updates!",
+                    ImageName = "",
+                    IsInWishlist = false
                 },
                 new GameItem
                 {
-                    
+                    Id = 4,
+                    Title = "Lobotomy Corporation | Monster Management Simulation",
+                    Genre = "Simulation",
+                    Platform = "PC",
+                    ReleaseYear = 2018,
+                    Rating = 4,
+                    Description = "A roguelite monster-management simulation inspired" +
+                    " by the likes of the SCP Foundation, Cabin in the Woods, and Warehouse 13." +
+                    " Order your employees to perform work with the creatures and watch as it unfolds;" +
+                    " harness greater energy, and expand the facility",
+                    ImageName = "",
+                    IsInWishlist = false
+                },
+                new GameItem
+                {
+                    Id = 5,
+                    Title = "Subnautica 2",
+                    Genre = "Action",
+                    Platform = "PC",
+                    ReleaseYear = 2026,
+                    Rating = 4,
+                    Description = "Subnautica 2 is an underwater survival adventure set" +
+                    " on an all-new alien world, developed by Unknown Worlds." +
+                    " Play alone or with friends in 4-player co-op." +
+                    " Adapt to survive by building custom bases and crafting tools." +
+                    " Explore the unknown to uncover the mysteries hidden within the depths.",
+                    ImageName = "",
+                    IsInWishlist = false
                 }
             };
         }
