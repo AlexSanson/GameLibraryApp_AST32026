@@ -10,5 +10,9 @@
         Title="Home"
         ContentTemplate="{DataTemplate views:GamesPage}"
         Route="Views/GamesPage" />
+    <ShellContent
+        Title="Wishlist"
+        ContentTemplate="{DataTemplate views:WishlistPage}"
+        Route="Views/WishlistPage" />
 
 </Shell>

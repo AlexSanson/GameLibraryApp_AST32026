@@ -33,7 +33,7 @@ namespace GameLibraryApp.Services
                     Description = "An online co-op horror game with up to 6 players. Locate valuable," +
                     " fully physics-based objects and handle them with care as you retrieve" +
                     " and extract to satisfy your creator's desires.",
-                    ImageName = "",
+                    ImageName = "game_placeholder.png",
                     IsInWishlist = false
                 },
                 new GameItem
@@ -49,7 +49,7 @@ namespace GameLibraryApp.Services
                     " explore a mysterious world alongside an endearing cast of new" +
                     " and familiar characters. Chapters 1-5 are available now," +
                     " with more planned as free updates!",
-                    ImageName = "",
+                    ImageName = "game_placeholder.png",
                     IsInWishlist = false
                 },
                 new GameItem
@@ -64,7 +64,7 @@ namespace GameLibraryApp.Services
                     " by the likes of the SCP Foundation, Cabin in the Woods, and Warehouse 13." +
                     " Order your employees to perform work with the creatures and watch as it unfolds;" +
                     " harness greater energy, and expand the facility",
-                    ImageName = "",
+                    ImageName = "game_placeholder.png",
                     IsInWishlist = false
                 },
                 new GameItem
@@ -80,7 +80,7 @@ namespace GameLibraryApp.Services
                     " Play alone or with friends in 4-player co-op." +
                     " Adapt to survive by building custom bases and crafting tools." +
                     " Explore the unknown to uncover the mysteries hidden within the depths.",
-                    ImageName = "",
+                    ImageName = "game_placeholder.png",
                     IsInWishlist = false
                 }
             };

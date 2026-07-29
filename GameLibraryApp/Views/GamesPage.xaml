@@ -5,27 +5,120 @@
              x:Class="GameLibraryApp.Views.GamesPage"
              Title="Games">
 
-    <CollectionView
-        x:Name="GamesCollectionView"
-        Margin="20">
-        <CollectionView.ItemTemplate>
-            <DataTemplate x:DataType="models:GameItem">
-                <Border
-                    Margin="0,5"
-                    Padding="15"
-                    StrokeShape="RoundRectangle 8">
-                    <VerticalStackLayout Spacing="4">
-                        <Label
-                            FontAttributes="Bold"
-                            FontSize="18"
-                            Text="{Binding Title}" />
-                        <Label Text="{Binding Genre}" />
-                        <Label Text="{Binding Platform}" />
-                        <Label Text="{Binding ReleaseYear}" />
-                    </VerticalStackLayout>
-                </Border>
-            </DataTemplate>
-        </CollectionView.ItemTemplate>
-    </CollectionView>
+    <Grid
+        Padding="20"
+        RowDefinitions="Auto,Auto,Auto,Auto,*"
+        RowSpacing="12">
+
+        <Label
+            Grid.Row="0"
+            FontAttributes="Bold"
+            FontSize="32"
+            SemanticProperties.HeadingLevel="Level1"
+            Text="Game Library" />
+
+        <SearchBar
+            x:Name="GamesSearchBar"
+            Grid.Row="1"
+            Placeholder="Search games" />
+
+        <Picker
+            x:Name="GenrePicker"
+            Grid.Row="2"
+            SelectedIndex="0"
+            Title="Select a genre">
+            <Picker.Items>
+                <x:String>All Genres</x:String>
+                <x:String>Action</x:String>
+                <x:String>Adventure</x:String>
+                <x:String>Racing</x:String>
+                <x:String>Sports</x:String>
+                <x:String>Puzzle</x:String>
+                <x:String>Strategy</x:String>
+                <x:String>Simulation</x:String>
+            </Picker.Items>
+        </Picker>
+
+        <Label
+            x:Name="ResultCountLabel"
+            Grid.Row="3"
+            FontAttributes="Bold"
+            SemanticProperties.Description="Number of matching games" />
+
+        <CollectionView
+            x:Name="GamesView"
+            Grid.Row="4"
+            ItemSizingStrategy="MeasureAllItems"
+            SelectionMode="None">
+            <CollectionView.EmptyView>
+                <Label
+                    Margin="0,24"
+                    HorizontalTextAlignment="Center"
+                    Text="No games match your search."
+                    TextColor="{AppThemeBinding Light=#666666, Dark=#B3B3B3}" />
+            </CollectionView.EmptyView>
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:GameItem">
+                    <Border
+                        Margin="0,5"
+                        Padding="15"
+                        Stroke="{AppThemeBinding Light=#D1D5DB, Dark=#4B5563}"
+                        StrokeShape="RoundRectangle 8">
+                        <Grid
+                            ColumnDefinitions="110,*"
+                            ColumnSpacing="14"
+                            RowDefinitions="Auto,Auto"
+                            RowSpacing="12">
+
+                            <Border
+                                Grid.Row="0"
+                                Grid.Column="0"
+                                BackgroundColor="{AppThemeBinding Light=#F3F4F6, Dark=#27272A}"
+                                StrokeThickness="0"
+                                StrokeShape="RoundRectangle 6">
+                                <Image
+                                    Aspect="AspectFill"
+                                    HeightRequest="140"
+                                    SemanticProperties.Description="{Binding Title, StringFormat='Cover image for {0}'}"
+                                    Source="{Binding ImageName}"
+                                    WidthRequest="110" />
+                            </Border>
+
+                            <VerticalStackLayout
+                                Grid.Row="0"
+                                Grid.Column="1"
+                                Spacing="5">
+                                <Label
+                                    FontAttributes="Bold"
+                                    FontSize="18"
+                                    LineBreakMode="TailTruncation"
+                                    MaxLines="2"
+                                    Text="{Binding Title}" />
+                                <Label Text="{Binding Genre, StringFormat='Genre: {0}'}" />
+                                <Label Text="{Binding Platform, StringFormat='Platform: {0}'}" />
+                                <Label Text="{Binding ReleaseYear, StringFormat='Release year: {0}'}" />
+                                <Label Text="{Binding Rating, StringFormat='Rating: {0:F1}/5'}" />
+                            </VerticalStackLayout>
+
+                            <Grid
+                                Grid.Row="1"
+                                Grid.ColumnSpan="2"
+                                ColumnDefinitions="*,*"
+                                ColumnSpacing="10">
+                                <Button
+                                    Grid.Column="0"
+                                    CommandParameter="{Binding .}"
+                                    Text="View Details" />
+                                <Button
+                                    Grid.Column="1"
+                                    CommandParameter="{Binding .}"
+                                    Text="Add to Wishlist" />
+                            </Grid>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
 
 </ContentPage>
