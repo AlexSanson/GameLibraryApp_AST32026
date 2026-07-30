@@ -4,15 +4,21 @@
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:views="clr-namespace:GameLibraryApp.Views"
-    Title="GameLibraryApp">
+    Title="GameLibraryApp"
+    FlyoutBehavior="Flyout">
 
-    <ShellContent
+    <FlyoutItem
         Title="Home"
-        ContentTemplate="{DataTemplate views:GamesPage}"
-        Route="Views/GamesPage" />
-    <ShellContent
+        Route="Home">
+        <ShellContent
+            ContentTemplate="{DataTemplate views:GamesPage}" />
+    </FlyoutItem>
+
+    <FlyoutItem
         Title="Wishlist"
-        ContentTemplate="{DataTemplate views:WishlistPage}"
-        Route="Views/WishlistPage" />
+        Route="Wishlist">
+        <ShellContent
+            ContentTemplate="{DataTemplate views:WishlistPage}" />
+    </FlyoutItem>
 
 </Shell>

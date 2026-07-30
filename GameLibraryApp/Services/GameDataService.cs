@@ -1,16 +1,114 @@
 using GameLibraryApp.Models;
+using SQLite;
 
 namespace GameLibraryApp.Services
 {
-    public class GameDataService
+    public sealed class GameDataService
     {
-        public List<GameItem> GetGames()
+        private SQLiteAsyncConnection? database;
+
+        private GameDataService()
         {
-            return new List<GameItem>
+        }
+
+        public static GameDataService Instance { get; } = new();
+
+        private async Task<SQLiteAsyncConnection> GetDatabaseAsync()
+        {
+            if (database is not null)
             {
+                return database;
+            }
+    
+            if (database is not null)
+            {
+                return database;
+            }
+    
+            var databasePath = Path.Combine(
+                FileSystem.AppDataDirectory,
+                "GameLibrary.db3");
+    
+            var connection = new SQLiteAsyncConnection(
+                databasePath,
+                SQLiteOpenFlags.ReadWrite |
+                SQLiteOpenFlags.Create |
+                SQLiteOpenFlags.SharedCache);
+    
+            await connection.CreateTableAsync<GameItem>();
+    
+            if (await connection.Table<GameItem>().CountAsync() == 0)
+            {
+                await connection.InsertAllAsync(CreateInitialGames());
+            }
+    
+            database = connection;
+            return connection;
+        }
+
+        public async Task<List<GameItem>> GetGamesAsync()
+        {
+            var connection = await GetDatabaseAsync();
+
+            return await connection
+                .Table<GameItem>()
+                .OrderBy(game => game.Title)
+                .ToListAsync();
+        }
+
+        public async Task<GameItem?> GetGameAsync(int id)
+        {
+            var connection = await GetDatabaseAsync();
+
+            return await connection
+                .Table<GameItem>()
+                .Where(game => game.Id == id)
+                .FirstOrDefaultAsync();
+        }
+
+        public async Task<List<GameItem>> GetWishlistGamesAsync()
+        {
+            var connection = await GetDatabaseAsync();
+
+            return await connection
+                .Table<GameItem>()
+                .Where(game => game.IsInWishlist)
+                .OrderBy(game => game.Title)
+                .ToListAsync();
+        }
+
+        public async Task<int> SaveGameAsync(GameItem game)
+        {
+            var connection = await GetDatabaseAsync();
+
+            if (game.Id == 0)
+            {
+                return await connection.InsertAsync(game);
+            }
+
+            return await connection.UpdateAsync(game);
+        }
+
+        public async Task<int> DeleteGameAsync(GameItem game)
+        {
+            var connection = await GetDatabaseAsync();
+            return await connection.DeleteAsync(game);
+        }
+
+        public async Task<int> SetWishlistStatusAsync(
+            GameItem game,
+            bool isInWishlist)
+        {
+            game.IsInWishlist = isInWishlist;
+            return await SaveGameAsync(game);
+        }
+
+        private static List<GameItem> CreateInitialGames()
+        {
+            return
+            [
                 new GameItem
                 {
-                    Id = 1,
                     Title = "Slay The Spire 2",
                     Genre = "Strategy",
                     Platform = "PC",
@@ -24,7 +122,6 @@ namespace GameLibraryApp.Services
                 },
                 new GameItem
                 {
-                    Id = 2,
                     Title = "R.E.P.O",
                     Genre = "Action",
                     Platform = "PC",
@@ -38,7 +135,6 @@ namespace GameLibraryApp.Services
                 },
                 new GameItem
                 {
-                    Id = 3,
                     Title = "DELTARUNE",
                     Genre = "RPG",
                     Platform = "PC & Console",
@@ -54,7 +150,6 @@ namespace GameLibraryApp.Services
                 },
                 new GameItem
                 {
-                    Id = 4,
                     Title = "Lobotomy Corporation | Monster Management Simulation",
                     Genre = "Simulation",
                     Platform = "PC",
@@ -69,7 +164,6 @@ namespace GameLibraryApp.Services
                 },
                 new GameItem
                 {
-                    Id = 5,
                     Title = "Subnautica 2",
                     Genre = "Action",
                     Platform = "PC",
@@ -83,7 +177,7 @@ namespace GameLibraryApp.Services
                     ImageName = "game_placeholder.png",
                     IsInWishlist = false
                 }
-            };
+            ];
         }
     }
 }

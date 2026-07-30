@@ -111,6 +111,7 @@
                                     Text="View Details" />
                                 <Button
                                     Grid.Column="1"
+                                    Clicked="OnAddToWishlistClicked"
                                     CommandParameter="{Binding .}"
                                     Text="Add to Wishlist" />
                             </Grid>

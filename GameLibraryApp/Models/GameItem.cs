@@ -1,7 +1,10 @@
+using SQLite;
 namespace GameLibraryApp.Models
 {
+    [Table("Games")]
     public class GameItem
     {
+        [PrimaryKey, AutoIncrement]
         public int Id { get; set; }
 
         public string Title { get; set; } = string.Empty;
